@@ -69,7 +69,8 @@ export const projects = [
     description:
       "An interactive web application that demonstrates how Dijkstra's shortest-path algorithm explores a grid and calculates the optimal route between a start and end point. The project includes recursive maze generation, dynamic wall drawing, and animated visualization of both visited nodes and the final shortest path.",
     tags: ['HTML5', 'CSS', 'JavaScript'],
-    links: [{ label: 'View on GitHub →', href: 'https://github.com/HanreDelport/dijkstra-visualizer' }],
+    links: [{ label: 'View on GitHub →', href: 'https://github.com/HanreDelport/dijkstra-visualizer' },
+            { label: 'Test it out →', href: 'https://hanredelport.github.io/dijkstra-visualizer/' }],
   },
 ]
 
