@@ -32,7 +32,7 @@ function Contact() {
   }
 
   return (
-    <Section id="contact" label="// 05" title="Contact">
+    <Section id="contact" title="Contact">
       <div className="contact-layout">
         <div className="contact-info">
           <p className="contact-intro">

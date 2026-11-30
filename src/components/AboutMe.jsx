@@ -40,7 +40,7 @@ const aboutMeItems = [
 
 function AboutMe() {
   return (
-    <Section id="about" label="// 01" title="About">
+    <Section id="about" title="About">
       <ItemGrid items={aboutMeItems} />
     </Section>
   )

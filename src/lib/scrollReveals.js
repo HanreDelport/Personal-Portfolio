@@ -3,63 +3,67 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// play on enter (down or up), reset when fully out of view
-const REPLAY = 'play reset play reset'
+// play when entering, reset only once fully out of view
+const REPLAY = 'play reset play none'
+
+function replay(trigger, tl, start = 'top 85%') {
+  ScrollTrigger.create({ trigger, start, animation: tl, toggleActions: REPLAY })
+  // scrolling up: reset only after the element has left the viewport bottom
+  ScrollTrigger.create({ trigger, start: 'top bottom', onLeaveBack: () => tl.pause(0) })
+}
+
+function riseIn(trigger, targets, { y = 50, stagger = 0.12, start } = {}) {
+  const tl = gsap.timeline({ paused: true }).from(targets, {
+    opacity: 0,
+    y,
+    duration: 0.9,
+    stagger,
+    ease: 'power3.out',
+  })
+  replay(trigger, tl, start)
+}
 
 export function initScrollReveals() {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (reduce) return () => {}
 
   const ctx = gsap.context(() => {
+    // section titles: tags sweep in from the sides, title rises and unblurs
     gsap.utils.toArray('.section-heading').forEach((el) => {
-      gsap.from(el.children, {
-        opacity: 0,
-        y: 30,
-        duration: 0.8,
-        stagger: 0.12,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: REPLAY },
-      })
+      const open = el.querySelector('.section-tag-open')
+      const close = el.querySelector('.section-tag-close')
+      const text = el.querySelector('.section-text')
+
+      const tl = gsap
+        .timeline({ paused: true })
+        .from(open, { opacity: 0, x: -90, duration: 1.4, ease: 'power4.out' }, 0)
+        .from(close, { opacity: 0, x: 90, duration: 1.4, ease: 'power4.out' }, 0)
+        .from(
+          text,
+          {
+            opacity: 0,
+            y: 70,
+            scale: 0.88,
+            filter: 'blur(14px)',
+            clearProps: 'filter',
+            duration: 1.9,
+            ease: 'expo.out',
+          },
+          0.15
+        )
+
+      replay(el, tl)
     })
 
-    gsap.utils.toArray('.item-grid').forEach((grid) => {
-      gsap.from(grid.children, {
-        opacity: 0,
-        y: 50,
-        duration: 0.9,
-        stagger: 0.12,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: grid, start: 'top 85%', toggleActions: REPLAY },
-      })
-    })
+    gsap.utils.toArray('.item-grid').forEach((grid) => riseIn(grid, grid.children))
+    gsap.utils.toArray('.projects-track').forEach((track) => riseIn(track, track.children))
 
-    gsap.utils.toArray('.projects-track').forEach((track) => {
-      gsap.from(track.children, {
-        opacity: 0,
-        y: 50,
-        duration: 0.9,
-        stagger: 0.12,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: track, start: 'top 85%', toggleActions: REPLAY },
-      })
-    })
-
-    gsap.from('.resume-thumbnail-link, .resume-caption', {
-      opacity: 0,
+    riseIn('.resume-thumbnail-link', ['.resume-thumbnail-link', '.resume-caption'], {
       y: 40,
-      duration: 0.9,
       stagger: 0.15,
-      ease: 'power3.out',
-      scrollTrigger: { trigger: '.resume-thumbnail-link', start: 'top 85%', toggleActions: REPLAY },
     })
 
-    gsap.from('.contact-layout', {
-      opacity: 0,
-      y: 40,
-      duration: 0.9,
-      ease: 'power3.out',
-      scrollTrigger: { trigger: '.contact-layout', start: 'top 90%', toggleActions: REPLAY },
-    })
+    riseIn('.contact-layout', '.contact-layout', { y: 40, start: 'top 90%' })
   })
 
   return () => ctx.revert()

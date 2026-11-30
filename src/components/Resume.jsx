@@ -5,7 +5,7 @@ import resumePDF from '../assets/CV/CV.pdf'
 
 function Resume() {
   return (
-    <Section id="resume" label="// 04" title="Resume">
+    <Section id="resume" title="Resume">
       <a
         href={resumePDF}
         target="_blank"

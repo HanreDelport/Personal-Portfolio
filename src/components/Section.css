@@ -1,26 +1,31 @@
 .section {
   box-sizing: border-box;
   min-height: calc(100svh - var(--nav-height));
-  padding: 2rem clamp(1.5rem, 6vw, 6rem) 3rem;
+  padding: 3rem clamp(1.5rem, 6vw, 6rem) 4rem;
   scroll-margin-top: var(--nav-height);
+  overflow-x: clip; /* stops the title slide-in from creating a horizontal scrollbar */
 }
 
 .section-heading {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  margin-bottom: 2.5rem;
-}
-
-.section-label {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--color-cyan);
-  letter-spacing: 0.05em;
+  margin-bottom: 2rem;
 }
 
 .section-title {
+  margin: 0;
+  line-height: 1.1;
   color: var(--color-orange);
   font-size: clamp(2rem, 4vw, 3.5rem);
   font-weight: 700;
+}
+
+.section-tag,
+.section-text {
+  display: inline-block; /* lets GSAP transform them */
+}
+
+.section-tag {
+  color: var(--color-cyan);
+  font-family: inherit;
+  font-weight: inherit;
+  font-size: 0.8em;
 }

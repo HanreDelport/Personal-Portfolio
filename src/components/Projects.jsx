@@ -302,7 +302,7 @@ function Projects() {
   }
 
   return (
-    <Section id="projects" label="// 02" title="Projects">
+    <Section id="projects" title="Projects">
       <div className="projects-wrap">
         <div
           className="projects-track"

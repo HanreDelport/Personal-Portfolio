@@ -39,7 +39,7 @@ const skillItems = [
 
 function Skills() {
   return (
-    <Section id="skills" label="// 03" title="Skills">
+    <Section id="skills" title="Skills">
       <ItemGrid items={skillItems} />
     </Section>
   )
