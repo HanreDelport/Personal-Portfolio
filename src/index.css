@@ -15,6 +15,11 @@
   --glass-bg-strong: rgba(14, 14, 18, 0.75);
   --glass-border: rgba(255, 255, 255, 0.02);
   --glass-blur: blur(16px) saturate(140%);
+
+  /* purple hover glow: a tight inner glow plus a wide soft halo */
+  --glow-purple:
+    0 0 22px color-mix(in srgb, var(--color-purple) 55%, transparent),
+    0 0 60px color-mix(in srgb, var(--color-purple) 25%, transparent);
 }
 
 html {
@@ -56,4 +61,13 @@ body::before {
 h1, h2, h3 {
   font-family: var(--font-heading);
   letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-purple);
+  outline-offset: 3px;
+}
+
+a:focus-visible {
+  border-radius: 4px;
 }

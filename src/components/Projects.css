@@ -94,7 +94,7 @@
 .project-card:hover .project-card-face,
 .project-card:focus-visible .project-card-face {
   border-color: var(--color-purple);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--color-purple) 40%, transparent);
+  box-shadow: var(--glow-purple);
 }
 
 .project-card-title {
@@ -114,4 +114,13 @@
   margin-top: 0.5rem;
   color: var(--color-orange);
   font-size: 0.85rem;
+}
+
+.project-card:focus-visible {
+  outline: none;
+}
+
+.project-card:focus-visible .project-card-face {
+  outline: 2px solid var(--color-purple);
+  outline-offset: 3px;
 }

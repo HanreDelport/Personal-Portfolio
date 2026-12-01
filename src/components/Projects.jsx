@@ -131,7 +131,7 @@ function Projects() {
         face.style.transform =
           `perspective(1200px) translate3d(${d * st.step}px, 0, ${-Math.min(a, 1.5) * 220}px) ` +
           `rotateY(${clamp(d, -1.5, 1.5) * 14}deg)`
-        face.style.filter = `brightness(${1 - Math.min(a, 1) * 0.45})`
+        face.style.filter = `brightness(${1 - Math.min(a, 1) * 0.45}) blur(${Math.min(a, 1) * 4}px)`
         card.style.zIndex = String(100 - Math.round(a * 10))
         card.style.visibility = a > 2.2 ? 'hidden' : ''
       })

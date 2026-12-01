@@ -18,22 +18,22 @@ const skillItems = [
 {
   title: 'Frameworks',
   icon: frameworkIcon,
-  content: <TagList tags={['FastAPI', '.NET MAUI', 'React Native']} color="purple" />,
+  content: <TagList tags={['FastAPI', '.NET MAUI', 'React Native', 'Streamlit']} color="purple" />,
 },
 {
   title: 'Databases',
   icon: databaseIcon,
-  content: <TagList tags={['MySQL', 'SQLite', 'Firebase Realtime Database']} color="purple" />,
+  content: <TagList tags={['MySQL', 'SQLite', 'Firebase Realtime Database', 'Oracle', 'SQL Server']} color="purple" />,
 },
 {
   title: 'Tools',
   icon: toolsIcon,
-  content: <TagList tags={['Git', 'GitHub', 'Docker', 'Visual Studio', 'VS Code', 'PyCharm']} color="purple" />,
+  content: <TagList tags={['Git', 'GitHub', 'Docker', 'Visual Studio', 'VS Code', 'MATLAB', 'Simulink', 'Figma']} color="purple" />,
 },
 {
   title: 'Concepts',
   icon: conceptIcon,
-  content: <TagList tags={['REST APIs', 'Object-Oriented Programming', 'Data Structures', 'Software Design', 'Networking Fundamentals']} color="purple" />,
+  content: <TagList tags={['REST APIs', 'OOP', 'Data Structures', 'Software Design', 'Networking Fundamentals', 'Mathematical Optimization', 'Data visualization', 'Deep Learning', 'Machine Learning']} color="purple" />,
 },
 ]
 
