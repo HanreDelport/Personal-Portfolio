@@ -1,3 +1,4 @@
+import PurpleButton from './PurpleButton'
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import gsap from 'gsap'
@@ -17,7 +18,6 @@ const rectVars = (r) => ({
 function ProjectOverlay({ project, fromRect, getRect, onClosed }) {
   const panelRef = useRef(null)
   const bodyRef = useRef(null)
-  const closeBtnRef = useRef(null)
   const closing = useRef(false)
 
   // open: grow from the card's rectangle to full screen
@@ -41,7 +41,7 @@ function ProjectOverlay({ project, fromRect, getRect, onClosed }) {
       gsap.to(items, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, delay: 0.4, ease: 'power3.out' })
     }, panelRef)
 
-    closeBtnRef.current.focus({ preventScroll: true })
+    panel.querySelector('.project-overlay-close')?.focus({ preventScroll: true })
     return () => ctx.revert()
   }, [])
 
@@ -82,9 +82,9 @@ function ProjectOverlay({ project, fromRect, getRect, onClosed }) {
       aria-modal="true"
       aria-label={project.title}
     >
-      <button ref={closeBtnRef} type="button" className="project-overlay-close" onClick={close}>
+      <PurpleButton className="project-overlay-close" onClick={close}>
         Close ✕
-      </button>
+      </PurpleButton>
 
       <div className="project-overlay-scroll" data-lenis-prevent>
         <div className="project-overlay-inner" ref={bodyRef}>

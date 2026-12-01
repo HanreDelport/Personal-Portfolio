@@ -1,3 +1,4 @@
+import PurpleButton from './PurpleButton'
 import { useState } from 'react'
 import Section from './Section'
 import Github from '../assets/icons/github.png'
@@ -44,26 +45,29 @@ function Contact() {
             hanredelport@gmail.com
           </a>
 
-          <div className="contact-socials">
-            <a
-              href="https://github.com/HanreDelport"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-social"
-            >
-              <img src={Github} alt="" />
-              GitHub
-            </a>
-            <a
-              href="https://www.linkedin.com/in/hanredelport/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-social"
-            >
-              <img src={LinkedIn} alt="" />
-              LinkedIn
-            </a>
-          </div>
+          <p className="contact-or">Or check out:</p>
+        <div className="contact-socials">
+          <PurpleButton
+            as="a"
+            href="https://github.com/HanreDelport"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            title="GitHub"
+          >
+            <img src={Github} alt="" />
+          </PurpleButton>
+          <PurpleButton
+            as="a"
+            href="https://www.linkedin.com/in/hanredelport/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+          >
+            <img src={LinkedIn} alt="" />
+          </PurpleButton>
+        </div>
         </div>
 
         <form className="contact-form" onSubmit={handleSubmit}>

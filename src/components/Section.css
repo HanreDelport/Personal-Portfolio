@@ -1,7 +1,7 @@
 .section {
   box-sizing: border-box;
   min-height: calc(100svh - var(--nav-height));
-  padding: 3rem clamp(1.5rem, 6vw, 6rem) 4rem;
+  padding: 2rem clamp(1.5rem, 6vw, 6rem) 6rem;
   scroll-margin-top: var(--nav-height);
   overflow-x: clip; /* stops the title slide-in from creating a horizontal scrollbar */
 }

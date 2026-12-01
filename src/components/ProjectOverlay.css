@@ -13,30 +13,6 @@
     var(--color-bg);
 }
 
-.project-overlay-close {
-  position: absolute;
-  top: 1rem;
-  right: clamp(1rem, 4vw, 3rem);
-  z-index: 2;
-  padding: 0.6rem 1.3rem;
-  border-radius: 999px;
-  background: var(--glass-bg-strong);
-  border: 1px solid color-mix(in srgb, var(--color-purple) 45%, transparent);
-  color: var(--color-text);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.project-overlay-close:hover,
-.project-overlay-close:focus-visible {
-  color: var(--color-purple);
-  border-color: var(--color-purple);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--color-purple) 40%, transparent);
-  outline: none;
-}
-
 .project-overlay-scroll {
   height: 100%;
   overflow-y: auto;
@@ -48,6 +24,15 @@
   margin: 0 auto;
   padding: 4.5rem clamp(1.25rem, 6vw, 3rem) 4rem;
   box-sizing: border-box;
+}
+
+.project-overlay .star-border.project-overlay-close {
+  position: absolute;
+  top: 1rem;
+  right: clamp(1rem, 4vw, 3rem);
+  z-index: 2;
+  padding: 0.6rem 1.3rem;
+  font-size: 0.85rem;
 }
 
 .project-overlay-image {

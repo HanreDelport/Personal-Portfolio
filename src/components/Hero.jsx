@@ -1,3 +1,4 @@
+import PurpleButton from './PurpleButton'
 import { useState, useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
@@ -53,12 +54,8 @@ function Hero({ onNavigate }) {
         </p>
 
         <div className="hero-fade hero-cta">
-          <button type="button" className="hero-btn" onClick={() => onNavigate('projects')}>
-            View projects
-          </button>
-          <button type="button" className="hero-btn" onClick={() => onNavigate('contact')}>
-            Get in touch
-          </button>
+          <PurpleButton onClick={() => onNavigate('projects')}>View projects</PurpleButton>
+          <PurpleButton onClick={() => onNavigate('contact')}>Get in touch</PurpleButton>
         </div>
       </div>
 
