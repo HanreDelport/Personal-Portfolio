@@ -1,12 +1,11 @@
+import { Education, Awards } from './Academics'
+import Experience from './Experience'
+import './AboutMe.css'
 import Section from './Section'
 import ItemGrid from './ItemGrid'
 import TagList from './TagList'
 
-import rolesIcon from '../assets/icons/role.png'
 import interestsIcon from '../assets/icons/interests.png'
-import dreamsIcon from '../assets/icons/dreams.png'
-import goalsIcon from '../assets/icons/goals.png'
-import aspirationsIcon from '../assets/icons/aspirations.png'
 import dislikesIcon from '../assets/icons/dislikes.png'
 
 const aboutMeItems = [
@@ -14,22 +13,6 @@ const aboutMeItems = [
     title: 'Hobbies',
     icon: interestsIcon,
     content: <TagList tags={['Theatre Plays', 'Golf', 'Gym', 'Padel', 'Gaming', 'Programming']} color="purple" />,
-  },
-  {
-    title: 'Career Aspirations',
-    icon: goalsIcon,
-    content: <TagList tags={['Join a leading multinational technology company','Lead multidisciplinary software teams', 'Become a Technical Project Manager',
-  'Build scalable software systems for corporate clients', 'Complete Honours and an MBA',
-  'Launch a successful technology company']} color="purple" />,
-  },
-  {
-  title: 'Desired Roles',
-  icon: rolesIcon,
-  content: 
-    <TagList
-      tags={[
-        'Software Engineer', 'Full-Stack Developer', 'Technical Project Manager', 'Solutions Architect',
-        'IT Consultant', 'Intelligent Systems Engineer']} color="purple"/>, 
   },
   {
     title: 'Dislikes',
@@ -41,6 +24,22 @@ const aboutMeItems = [
 function AboutMe() {
   return (
     <Section id="about" title="About">
+
+      <div className="about-block">
+        <h3 className="about-subheading">// experience</h3>
+        <Experience />
+      </div>
+
+      <div className="about-block">
+        <h3 className="about-subheading">// education</h3>
+        <Education />
+      </div>
+
+      <div className="about-block">
+        <h3 className="about-subheading">// awards</h3>
+        <Awards />
+      </div>
+
       <ItemGrid items={aboutMeItems} />
     </Section>
   )

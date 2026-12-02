@@ -1,0 +1,104 @@
+.timeline {
+  --tl-pad: 2rem;
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0 0 0 var(--tl-pad);
+  list-style: none;
+}
+
+/* the vertical line */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.4rem;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--color-cyan), var(--color-purple), transparent);
+}
+
+/* the <li> gets GSAP's inline transform, so it only positions things */
+.timeline-item {
+  position: relative;
+}
+
+.timeline-dot {
+  position: absolute;
+  top: 1.75rem;
+  left: calc(var(--tl-pad) * -1 + 0.4rem);
+  width: 0.8rem;
+  height: 0.8rem;
+  box-sizing: border-box;
+  border: 2px solid var(--color-cyan);
+  border-radius: 50%;
+  background: var(--color-bg);
+  transform: translateX(-50%);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-item:hover .timeline-dot {
+  border-color: var(--color-purple);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-purple) 60%, transparent);
+}
+
+/* hover lives on the card (a child), so GSAP's transform on the <li> doesn't block it */
+.timeline-card {
+  padding: 1.25rem 1.5rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: 16px;
+  transition: transform 0.2s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.timeline-item:hover .timeline-card {
+  transform: translateY(-4px);
+  border-color: var(--color-purple);
+  box-shadow:
+    0 10px 20px rgba(0, 0, 0, 0.6),
+    var(--glow-purple);
+}
+
+.timeline-date {
+  margin: 0;
+  color: var(--color-orange);
+  font-size: 0.8rem;
+}
+
+.timeline-type {
+  color: var(--color-text);
+  opacity: 0.6;
+}
+
+.timeline-role {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.timeline-org {
+  margin: 0.15rem 0 0;
+  color: var(--color-purple);
+  font-size: 0.9rem;
+}
+
+.timeline-desc {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 820px) {
+  .timeline {
+    --tl-pad: 1.5rem;
+  }
+
+  .timeline-card {
+    padding: 1rem 1.1rem;
+  }
+}

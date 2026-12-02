@@ -57,6 +57,7 @@ export function initScrollReveals() {
 
     gsap.utils.toArray('.item-grid').forEach((grid) => riseIn(grid, grid.children))
     gsap.utils.toArray('.projects-track').forEach((track) => riseIn(track, track.children))
+    gsap.utils.toArray('.timeline').forEach((list) => riseIn(list, list.children))
 
     riseIn('.resume-thumbnail-link', ['.resume-thumbnail-link', '.resume-caption'], {
       y: 40,
