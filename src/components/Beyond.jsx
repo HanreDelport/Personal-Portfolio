@@ -2,6 +2,7 @@ import TagList from './TagList'
 import interestsIcon from '../assets/icons/interests.png'
 import dislikesIcon from '../assets/icons/dislikes.png'
 import './Beyond.css'
+import './ItemGrid.css'
 
 const HOBBIES = ['Theatre Plays', 'Golf', 'Gym', 'Padel', 'Gaming']
 const DISLIKES = ['slow-internet', 'tangled-wires', 'pessimists', 'wet-socks']

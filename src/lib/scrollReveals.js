@@ -62,10 +62,9 @@ export function initScrollReveals() {
     gsap.utils.toArray('.beyond-grid').forEach((grid) => riseIn(grid, grid.children))
     
     riseIn('.cv-cta', '.cv-cta', { y: 40, start: 'top 90%' })
+    gsap.utils.toArray('.bento').forEach((grid) => riseIn(grid, grid.children))
     riseIn('.contact-layout', '.contact-layout', { y: 40, start: 'top 90%' })
   })
-
-  document.fonts?.ready.then(() => ScrollTrigger.refresh())
 
   return () => ctx.revert()
 }
