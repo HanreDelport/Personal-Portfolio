@@ -8,14 +8,16 @@ const EDUCATION = [
     org: 'North-West University',
     date: '2024 – Present',
     type: 'Final year, in progress',
-    stats: [{ value: 85, label: 'Current average (years 1–3)' }],
+    stats: [{ value: 89, label: 'Current average (years 1–3)' }],
   },
   {
     title: 'National Senior Certificate',
     org: 'Hoër Volkskool Potchefstroom',
+    date: 2023,
+    type: 'National Senior Certificate (NSC)',
     stats: [
       { value: 88, label: 'Final average' },
-      { value: 82, label: 'Advanced Mathematics (Nov 2023)' },
+      { value: 82, label: 'Alpha Mathematics (Nov 2023)' },
     ],
   },
 ]

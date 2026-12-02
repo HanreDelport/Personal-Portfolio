@@ -7,10 +7,9 @@ import Marquee from './components/Marquee'
 import AboutMe from './components/AboutMe'
 import Projects from './components/Projects'
 import Skills from './components/Skills'
-import Resume from './components/Resume'
 import Contact from './components/Contact'
 
-const SECTION_IDS = ['about', 'projects', 'skills', 'resume', 'contact']
+const SECTION_IDS = ['about', 'projects', 'skills', 'contact']
 
 function App() {
   const [activeSection, setActiveSection] = useState(null)
@@ -52,7 +51,6 @@ function App() {
       <AboutMe />
       <Projects />
       <Skills />
-      <Resume />
       <Contact />
     </div>
   )

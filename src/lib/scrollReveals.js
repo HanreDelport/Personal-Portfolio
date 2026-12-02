@@ -58,14 +58,14 @@ export function initScrollReveals() {
     gsap.utils.toArray('.item-grid').forEach((grid) => riseIn(grid, grid.children))
     gsap.utils.toArray('.projects-track').forEach((track) => riseIn(track, track.children))
     gsap.utils.toArray('.timeline').forEach((list) => riseIn(list, list.children))
-
-    riseIn('.resume-thumbnail-link', ['.resume-thumbnail-link', '.resume-caption'], {
-      y: 40,
-      stagger: 0.15,
-    })
-
+    gsap.utils.toArray('.acad-grid').forEach((grid) => riseIn(grid, grid.children))
+    gsap.utils.toArray('.beyond-grid').forEach((grid) => riseIn(grid, grid.children))
+    
+    riseIn('.cv-cta', '.cv-cta', { y: 40, start: 'top 90%' })
     riseIn('.contact-layout', '.contact-layout', { y: 40, start: 'top 90%' })
   })
+
+  document.fonts?.ready.then(() => ScrollTrigger.refresh())
 
   return () => ctx.revert()
 }

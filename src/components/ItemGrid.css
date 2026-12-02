@@ -5,6 +5,7 @@
 }
 
 .item-panel {
+  flex: 1;
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   backdrop-filter: var(--glass-blur);
@@ -14,7 +15,11 @@
   transition: transform 0.2s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-.item-panel:hover {
+.item-cell {
+  display: flex;
+}
+
+.item-cell:hover .item-panel {
   transform: translateY(-4px);
   border-color: var(--color-purple);
   box-shadow:
