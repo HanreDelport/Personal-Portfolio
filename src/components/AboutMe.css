@@ -45,3 +45,8 @@
   font-size: 0.95rem;
   opacity: 0.8;
 }
+
+.sub-slash,
+.sub-text {
+  display: inline-block;
+}

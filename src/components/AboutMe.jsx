@@ -6,21 +6,29 @@ import PurpleButton from './PurpleButton'
 import resumePDF from '../assets/CV/CV.pdf'
 import './AboutMe.css'
 
+function SubHeading({ children }) {
+  return (
+    <h3 className="about-subheading">
+      <span className="sub-slash" aria-hidden="true">//</span>{' '}
+      <span className="sub-text">{children}</span>
+    </h3>
+  )}
+
 function AboutMe() {
   return (
     <Section id="about" title="About">
-      <div className="about-block">
-        <h3 className="about-subheading">// experience</h3>
+      <div className="about-block">   
+        <SubHeading>experience</SubHeading>
         <Experience />
       </div>
 
       <div className="about-block">
-        <h3 className="about-subheading">// education</h3>
+        <SubHeading>education</SubHeading>
         <Education />
       </div>
 
       <div className="about-block">
-        <h3 className="about-subheading">// awards</h3>
+        <SubHeading>awards</SubHeading>
         <Awards />
       </div>
 
@@ -39,7 +47,7 @@ function AboutMe() {
       </div>
 
       <div className="about-block about-block--beyond">
-        <h3 className="about-subheading">// Beyond Programming and Academics</h3>
+        <SubHeading>beyond academics</SubHeading>
         <Beyond />
       </div>
 

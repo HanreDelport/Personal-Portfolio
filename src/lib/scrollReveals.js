@@ -33,7 +33,7 @@ export function initScrollReveals() {
       const open = el.querySelector('.section-tag-open')
       const close = el.querySelector('.section-tag-close')
       const text = el.querySelector('.section-text')
-
+      
       const tl = gsap
         .timeline({ paused: true })
         .from(open, { opacity: 0, x: -90, duration: 1.4, ease: 'power4.out' }, 0)
@@ -50,6 +50,30 @@ export function initScrollReveals() {
             ease: 'expo.out',
           },
           0.15
+        )
+
+      replay(el, tl)
+    })
+
+    // about sub-headings: "//" slides in, text rises and unblurs
+    gsap.utils.toArray('.about-subheading').forEach((el) => {
+      const slash = el.querySelector('.sub-slash')
+      const text = el.querySelector('.sub-text')
+
+      const tl = gsap
+        .timeline({ paused: true })
+        .from(slash, { opacity: 0, x: -40, duration: 1, ease: 'power4.out' }, 0)
+        .from(
+          text,
+          {
+            opacity: 0,
+            y: 30,
+            filter: 'blur(8px)',
+            clearProps: 'filter',
+            duration: 1.2,
+            ease: 'expo.out',
+          },
+          0.1
         )
 
       replay(el, tl)
