@@ -32,7 +32,7 @@ function AboutMe() {
         <Awards />
       </div>
 
-      <div className="about-block">
+      <div className="about-block cv-cta-wrap">
         <div className="cv-cta">
           <div>
             <h3 className="cv-cta-title">

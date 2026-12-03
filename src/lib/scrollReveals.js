@@ -85,7 +85,7 @@ export function initScrollReveals() {
     gsap.utils.toArray('.acad-grid').forEach((grid) => riseIn(grid, grid.children))
     gsap.utils.toArray('.beyond-grid').forEach((grid) => riseIn(grid, grid.children))
     
-    riseIn('.cv-cta', '.cv-cta', { y: 40, start: 'top 90%' })
+    riseIn('.cv-cta-wrap', '.cv-cta-wrap', { y: 40, start: 'top 90%' })
     gsap.utils.toArray('.bento').forEach((grid) => riseIn(grid, grid.children))
     riseIn('.contact-layout', '.contact-layout', { y: 40, start: 'top 90%' })
   })
